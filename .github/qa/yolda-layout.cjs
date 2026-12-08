@@ -20,14 +20,14 @@ async function setup(context){
 async function openAndCompare(page){
  await page.goto('https://elman.digital/?ru&light',{waitUntil:'domcontentloaded',timeout:60000});
  const section=page.locator('#research');await section.scrollIntoViewIfNeeded();
- await section.locator('[data-interactive="dashboard"]').click();
+ await section.locator('[data-interactive="collabs"]').click();
  const iframe=page.locator('#research-interactive iframe');const first=await iframe.boundingBox();
  await page.locator('#research-interactive [data-close-interactive]').click();
  await section.locator('[data-interactive="yolda"]').click();
  const frame=iframe.contentFrame();await frame.locator('#loading').waitFor({state:'hidden',timeout:90000});
  await frame.locator('#player.tiles').waitFor({state:'visible',timeout:90000});
  let zoom=0;for(let i=0;i<60;i++){zoom=parseInt(await frame.locator('.tr-zoom-value').textContent(),10);if(zoom>=220)break;await sleep(200);}
- const rect=await iframe.boundingBox();assert.ok(Math.abs(first.height-rect.height)<1,'map height matches first interactive: '+JSON.stringify({first,rect}));
+ const rect=await iframe.boundingBox();assert.ok(Math.abs(first.height-rect.height)<1,'map height matches first collaboration: '+JSON.stringify({first,rect}));
  assert.equal(zoom,220,'the minimum label zoom is displayed');
  assert.ok(!(await iframe.getAttribute('sandbox')).includes('allow-same-origin'));
  return {frame,iframe,first,rect,zoom};
@@ -89,7 +89,7 @@ async function badges(frame){return frame.locator('#player').evaluate(()=>window
   await sleep(2000);assert.equal(await m.frame.locator('.tr-zoom-value').textContent(),'220%');
   await phone.screenshot({path:`qa-output/${prefix}mobile-viewport.png`});
   await mobile.close();assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({pass:true,desktopHeight:d.rect.height,dashboardHeight:d.first.height,mobileHeight:m.rect.height,mobileDashboardHeight:m.first.height,initialZoom:d.zoom,belowZoom,belowBadges:below,atThresholdBadges:at,collabV2Loaded:true,live:!!prefix,reviewProductionWritesBlocked:true}));
+  console.log(JSON.stringify({pass:true,desktopHeight:d.rect.height,firstCollabHeight:d.first.height,mobileHeight:m.rect.height,mobileFirstCollabHeight:m.first.height,initialZoom:d.zoom,belowZoom,belowBadges:below,atThresholdBadges:at,collabV2Loaded:true,live:!!prefix,reviewProductionWritesBlocked:true}));
  }catch(error){console.error(JSON.stringify({pass:false,phase,message:error.message.slice(0,900),pageErrors:errors.slice(-4)}));process.exitCode=1;}
  finally{await context.close();await browser.close();}
 })();
