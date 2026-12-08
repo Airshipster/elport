@@ -1,0 +1,21 @@
+name: Isolated favicon cache behavior
+on:
+  push:
+    branches: [favicon-null-qa-20261208]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser driver in runner
+        run: npm install --prefix "$RUNNER_TEMP/favicon-qa" playwright-core@1.56.1 --no-audit --no-fund
+      - name: Compare cache behavior in isolated browser profiles
+        env:
+          NODE_PATH: ${{ runner.temp }}/favicon-qa/node_modules
+        run: xvfb-run -a node .github/qa/favicon-cache.cjs
