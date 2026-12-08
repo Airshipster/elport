@@ -1,6 +1,6 @@
 const http=require('node:http'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),cp=require('node:child_process');
 const {chromium}=require('playwright-core');
-const clear=fs.readFileSync('assets/favicon-clear-20261127.png');
+const clear=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAGklEQVR42u3BAQEAAACCIP+vbkhAAQAAAO8GECAAAcm1w7EAAAAASUVORK5CYII=','base64');
 const old=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAM0lEQVR4nO3QQQ0AAAgDsYF/zxBU8OkM3NKaZPK4/ow7QIAAAQIECBAgQIAAAQIECJzAAjDjAj7xvfnCAAAAAElFTkSuQmCC','base64');
 let stage='seed',mode='',requests=[];
 const server=http.createServer((req,res)=>{
