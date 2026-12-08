@@ -15,11 +15,7 @@ jobs:
           node-version: 22
       - name: Install browser driver in runner
         run: npm install --prefix "$RUNNER_TEMP/favicon-qa" playwright-core@1.56.1 --no-audit --no-fund
-      - name: Compare cache behavior in isolated browser profiles
+      - name: Verify favicon removal on the published portfolio
         env:
           NODE_PATH: ${{ runner.temp }}/favicon-qa/node_modules
-        run: xvfb-run -a node .github/qa/favicon-cache.cjs
-      - name: Verify site clears a seeded old favicon
-        env:
-          NODE_PATH: ${{ runner.temp }}/favicon-qa/node_modules
-        run: xvfb-run -a node .github/qa/favicon-site.cjs
+        run: xvfb-run -a node .github/qa/favicon-live.cjs
