@@ -17,7 +17,7 @@
     expandAllLink.setAttribute('aria-expanded', String(showAll));
     expandAllLink.setAttribute('aria-label', showAll ? 'Свернуть дополнительные карточки' : 'Показать все проекты и разделы');
     expandAllLink.title = showAll ? 'Свернуть дополнительные карточки' : 'Показать все проекты и разделы';
-    expandAllLink.href = `${location.pathname}?${locale}&${theme}${showAll ? '' : '&all'}${location.hash}`;
+    expandAllLink.href = `${location.pathname}?${locale}&${theme}${showAll ? '' : '&%2B'}${location.hash}`;
   }
   const syncTheme = () => {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
