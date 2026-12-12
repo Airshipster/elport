@@ -1,5 +1,17 @@
 (() => {
   const roots = [...document.querySelectorAll('.portfolio-integration')];
+  const query = new URLSearchParams(location.search);
+  const showAll = query.has('all') || query.has('+') || query.has(' ') || query.has('expand');
+  const expandAllLink = document.querySelector('[data-expand-all-link]');
+  if (expandAllLink) {
+    const locale = document.documentElement.lang || 'ru';
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    expandAllLink.textContent = showAll ? '−' : '+';
+    expandAllLink.setAttribute('aria-expanded', String(showAll));
+    expandAllLink.setAttribute('aria-label', showAll ? 'Свернуть дополнительные карточки' : 'Показать все проекты и разделы');
+    expandAllLink.title = showAll ? 'Свернуть дополнительные карточки' : 'Показать все проекты и разделы';
+    expandAllLink.href = `${location.pathname}?${locale}&${theme}${showAll ? '' : '&all'}${location.hash}`;
+  }
   const syncTheme = () => {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
     for (const root of roots) root.dataset.theme = theme;
@@ -44,7 +56,7 @@
       else if (collapsed) grid.insertBefore(button, collapsed);
       scheduleFit();
     };
-    render(false);
+    render(showAll);
     button.addEventListener('click', () => render(button.getAttribute('aria-expanded') !== 'true'));
   }
 
@@ -64,7 +76,7 @@
     }
     active = null;
   };
-  for (const trigger of document.querySelectorAll('.portfolio-integration--visualizations [data-embed-trigger]')) {
+  for (const trigger of document.querySelectorAll('[data-embed-trigger]')) {
     trigger.addEventListener('click', () => {
       if (active === trigger && !panel.hidden) { close(true); return; }
       if (active) active.setAttribute('aria-expanded', 'false');
