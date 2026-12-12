@@ -1,5 +1,12 @@
 (() => {
   const roots = [...document.querySelectorAll('.portfolio-integration')];
+  const syncViewportWidth = () => {
+    const width = document.documentElement.clientWidth;
+    document.documentElement.style.setProperty('--portfolio-viewport-width', `${width}px`);
+    document.documentElement.style.setProperty('--portfolio-viewport-half-width', `${width / 2}px`);
+  };
+  syncViewportWidth();
+  window.addEventListener('resize', syncViewportWidth, { passive: true });
   const query = new URLSearchParams(location.search);
   const showAll = query.has('all') || query.has('+') || query.has(' ') || query.has('expand');
   const expandAllLink = document.querySelector('[data-expand-all-link]');
