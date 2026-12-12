@@ -6,9 +6,9 @@
   const lang=(()=>{try{return (window.top.document.documentElement.lang||'ru').slice(0,2)}catch{return (document.documentElement.lang||'ru').slice(0,2)}})();
   if(!['ru','en','az'].includes(lang))return;
   const copy={
-    ru:{comments:'Комментарии',logout:'Выйти',edit:'Редактировать текст',original:'Исходный текст',translation:'Новый текст',save:'Сохранить',cancel:'Отмена',history:'История изменений',empty:'Пока комментариев нет.',newComment:'Общий комментарий',send:'Отправить',close:'Закрыть',conflict:'Другой участник уже изменил этот текст. Ваша версия сохранена в поле выше. Текущая версия:',refresh:'Продолжить с текущей версией',network:'Не удалось сохранить. Проверьте соединение и повторите попытку.',frozen:'Согласование временно закрыто для сохранения результатов. Ваш текст остался в поле.',saved:'Сохранено',by:'Автор',at:'Дата',scope:'Страница',session:'Сессия закончилась. Войдите снова.'},
-    en:{comments:'Comments',logout:'Sign out',edit:'Edit text',original:'Original text',translation:'New text',save:'Save',cancel:'Cancel',history:'Change history',empty:'No comments yet.',newComment:'General comment',send:'Send',close:'Close',conflict:'Another participant has changed this text. Your draft remains above. Current version:',refresh:'Continue from current version',network:'Could not save. Check your connection and try again.',frozen:'Review is temporarily closed while results are saved. Your draft remains in the field.',saved:'Saved',by:'Author',at:'Date',scope:'Page',session:'Your session has expired. Please sign in again.'},
-    az:{comments:'Şərhlər',logout:'Çıxış',edit:'Mətni redaktə et',original:'İlkin mətn',translation:'Yeni mətn',save:'Yadda saxla',cancel:'Ləğv et',history:'Dəyişiklik tarixçəsi',empty:'Hələ şərh yoxdur.',newComment:'Ümumi şərh',send:'Göndər',close:'Bağla',conflict:'Bu mətni başqa iştirakçı dəyişib. Yazdığınız mətn yuxarıdakı sahədə qalıb. Cari versiya:',refresh:'Cari versiya ilə davam et',network:'Yadda saxlamaq alınmadı. İnternet bağlantısını yoxlayıb yenidən cəhd edin.',frozen:'Nəticələr saxlanıldığı üçün razılaşdırma müvəqqəti bağlanıb. Yazdığınız mətn sahədə qalıb.',saved:'Yadda saxlanıldı',by:'Müəllif',at:'Tarix',scope:'Səhifə',session:'Sessiya başa çatdı. Yenidən daxil olun.'}
+    ru:{comments:'Комментарии',logout:'Выйти',edit:'Редактировать текст',context:'Контекст',contextSection:'Раздел',contextItem:'Карточка',contextHeading:'заголовок',contextDescription:'описание',contextLink:'подпись ссылки',contextText:'текст',original:'Исходный текст',translation:'Новый текст',save:'Сохранить',cancel:'Отмена',history:'История изменений',empty:'Пока комментариев нет.',newComment:'Общий комментарий',send:'Отправить',close:'Закрыть',conflict:'Другой участник уже изменил этот текст. Ваша версия сохранена в поле выше. Текущая версия:',refresh:'Продолжить с текущей версией',network:'Не удалось сохранить. Проверьте соединение и повторите попытку.',frozen:'Согласование временно закрыто для сохранения результатов. Ваш текст остался в поле.',saved:'Сохранено',by:'Автор',at:'Дата',scope:'Страница',session:'Сессия закончилась. Войдите снова.'},
+    en:{comments:'Comments',logout:'Sign out',edit:'Edit text',context:'Context',contextSection:'Section',contextItem:'Card',contextHeading:'heading',contextDescription:'description',contextLink:'link label',contextText:'text',original:'Original text',translation:'New text',save:'Save',cancel:'Cancel',history:'Change history',empty:'No comments yet.',newComment:'General comment',send:'Send',close:'Close',conflict:'Another participant has changed this text. Your draft remains above. Current version:',refresh:'Continue with current version',network:'Could not save. Check your connection and try again.',frozen:'Review is temporarily closed while results are saved. Your draft remains in the field.',saved:'Saved',by:'Author',at:'Date',scope:'Page',session:'Your session has expired. Please sign in again.'},
+    az:{comments:'Şərhlər',logout:'Çıxış',edit:'Mətni redaktə et',context:'Kontekst',contextSection:'Bölmə',contextItem:'Kart',contextHeading:'başlıq',contextDescription:'təsvir',contextLink:'keçid mətni',contextText:'mətn',original:'İlkin mətn',translation:'Yeni mətn',save:'Yadda saxla',cancel:'Ləğv et',history:'Dəyişiklik tarixçəsi',empty:'Hələ şərh yoxdur.',newComment:'Ümumi şərh',send:'Göndər',close:'Bağla',conflict:'Bu mətni başqa iştirakçı dəyişib. Yazdığınız mətn yuxarıdakı sahədə qalıb. Cari versiya:',refresh:'Cari versiya ilə davam et',network:'Yadda saxlamaq alınmadı. İnternet bağlantısını yoxlayıb yenidən cəhd edin.',frozen:'Nəticələr saxlanıldığı üçün razılaşdırma müvəqqəti bağlanıb. Yazdığınız mətn sahədə qalıb.',saved:'Yadda saxlanıldı',by:'Müəllif',at:'Tarix',scope:'Səhifə',session:'Sessiya başa çatdı. Yenidən daxil olun.'}
   }[lang];
   const nodeInfo=new WeakMap(), pending=new WeakMap(), known=new Set(), records=new Map();
   const inFrame=window!==window.top;
@@ -58,9 +58,25 @@
   }
   function sourceContext(node){
     const panel=node.parentElement?.closest('#detailPanel');
-    if(!panel)return '';
-    const t=document.getElementById('detailTitle')?.firstChild;
-    return t ? (nodeInfo.get(t)?.original || t.nodeValue || '').trim() : '';
+    if(panel){const t=document.getElementById('detailTitle')?.firstChild;return t ? (nodeInfo.get(t)?.original || t.nodeValue || '').trim() : '';}
+    const p=node.parentElement;
+    if(!p?.closest('.portfolio-integration'))return '';
+    const originalText=el=>{
+      if(!el)return '';
+      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const text=walker.nextNode();
+      return (text ? nodeInfo.get(text)?.original || text.nodeValue : el.textContent || '').trim();
+    };
+    const section=p?.closest('.portfolio-section,section[id]');
+    const sectionTitle=originalText(section?.querySelector('h2'))||section?.getAttribute('aria-label')||'';
+    const card=p?.closest('[data-project],article,.project-card,.initiative-card,.publication-card,.visual-card,.talk-card');
+    const titleNode=card?.querySelector('h3,h4,[data-title]');
+    const cardTitle=originalText(titleNode);
+    const role=/^H[1-6]$/.test(p?.tagName||'')?copy.contextHeading:p?.tagName==='P'?copy.contextDescription:p?.closest('a')?copy.contextLink:copy.contextText;
+    const fields=[];
+    if(sectionTitle)fields.push(copy.contextSection+': '+sectionTitle);
+    if(cardTitle&&titleNode!==p&&!titleNode?.contains(node))fields.push(copy.contextItem+': '+cardTitle);
+    fields.push(role);
+    return fields.join(' · ');
   }
   function allowed(node){
     if(!node||node.nodeType!==Node.TEXT_NODE||!node.nodeValue?.trim()||node.nodeValue.length>10000)return false;
@@ -167,6 +183,7 @@
   function editModal(info,onSaved){
     const {box,close}=modal(copy.edit), rec=(info.page===page?records.get(info.key):info.record) || null;
     let expected=rec?.revision||0;
+    if(info.context){box.append(element('p','cv-review-muted',copy.context));box.append(element('div','cv-review-original',info.context));}
     box.append(element('p','cv-review-muted',copy.original));box.append(element('div','cv-review-original',info.original));
     box.append(element('h3','',copy.translation));const input=element('textarea');input.value=rec?.current_text??info.original;input.maxLength=10000;box.append(input);
     const message=element('p','cv-review-message');box.append(message);

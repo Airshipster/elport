@@ -1,0 +1,86 @@
+(() => {
+  const roots = [...document.querySelectorAll('.portfolio-integration')];
+  const syncTheme = () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    for (const root of roots) root.dataset.theme = theme;
+  };
+  syncTheme();
+  new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  const heightObservers = [];
+
+  for (const button of document.querySelectorAll('.portfolio-integration [data-expand-group]')) {
+    const grid = button.closest('.project-grid, .initiative-grid, .tools-grid, .visual-grid');
+    const group = button.dataset.expandGroup;
+    if (!grid) continue;
+    const cards = () => [...grid.querySelectorAll(`[data-project][data-group="${group}"]`)];
+    const firstCollapsed = () => cards().find(card => card.dataset.collapseHidden === 'true');
+    const fitButtonToCardRow = () => {
+      if (grid.classList.contains('is-expanded') || button.hidden) {
+        button.style.removeProperty('height');
+        return;
+      }
+      const visibleCards = cards().filter(card => !card.hidden);
+      const height = Math.max(0, ...visibleCards.map(card => card.getBoundingClientRect().height));
+      if (height) button.style.height = `${Math.ceil(height)}px`;
+    };
+    const scheduleFit = () => requestAnimationFrame(fitButtonToCardRow);
+    if ('ResizeObserver' in window) {
+      const resizeObserver = new ResizeObserver(scheduleFit);
+      heightObservers.push(resizeObserver);
+      for (const card of cards()) resizeObserver.observe(card);
+    }
+    window.addEventListener('resize', scheduleFit, { passive: true });
+    if (document.fonts?.ready) document.fonts.ready.then(scheduleFit);
+    const render = open => {
+      const collapsed = firstCollapsed();
+      for (const card of cards()) card.hidden = card.dataset.collapseHidden === 'true' && !open;
+      button.hidden = !collapsed;
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', `${open ? 'Свернуть' : 'Показать всё'}: ${button.dataset.expandTitle}`);
+      button.querySelector('.expand-label').textContent = open ? 'Свернуть' : button.dataset.expandLabel;
+      button.querySelector('.expand-mark').textContent = open ? '−' : '+';
+      grid.classList.toggle('is-expanded', open);
+      if (open) grid.append(button);
+      else if (collapsed) grid.insertBefore(button, collapsed);
+      scheduleFit();
+    };
+    render(false);
+    button.addEventListener('click', () => render(button.getAttribute('aria-expanded') !== 'true'));
+  }
+
+  const panel = document.querySelector('.portfolio-integration--visualizations #interactive-panel');
+  if (!panel) return;
+  const frame = panel.querySelector('iframe');
+  const title = panel.querySelector('[data-embed-title]');
+  const external = panel.querySelector('[data-embed-external]');
+  const fallback = panel.querySelector('[data-embed-fallback]');
+  let active = null;
+  const close = restore => {
+    panel.hidden = true;
+    frame.removeAttribute('src');
+    if (active) {
+      active.setAttribute('aria-expanded', 'false');
+      if (restore) active.focus();
+    }
+    active = null;
+  };
+  for (const trigger of document.querySelectorAll('.portfolio-integration--visualizations [data-embed-trigger]')) {
+    trigger.addEventListener('click', () => {
+      if (active === trigger && !panel.hidden) { close(true); return; }
+      if (active) active.setAttribute('aria-expanded', 'false');
+      active = trigger;
+      trigger.setAttribute('aria-expanded', 'true');
+      title.textContent = trigger.dataset.title;
+      external.href = trigger.dataset.external;
+      fallback.textContent = 'Если интерактив не открылся,';
+      external.textContent = 'открыть его отдельно';
+      frame.title = trigger.dataset.title;
+      frame.src = trigger.dataset.src;
+      panel.dataset.kind = trigger.dataset.kind;
+      trigger.closest('[data-project]').after(panel);
+      panel.hidden = false;
+      panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+  panel.querySelector('[data-embed-close]')?.addEventListener('click', () => close(true));
+})();
