@@ -8,17 +8,8 @@
   syncViewportWidth();
   window.addEventListener('resize', syncViewportWidth, { passive: true });
   const query = new URLSearchParams(location.search);
-  const showAll = query.has('all') || query.has('+') || query.has(' ') || query.has('expand');
-  const expandAllLink = document.querySelector('[data-expand-all-link]');
-  if (expandAllLink) {
-    const locale = document.documentElement.lang || 'ru';
-    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-    expandAllLink.textContent = showAll ? '−' : '+';
-    expandAllLink.setAttribute('aria-expanded', String(showAll));
-    expandAllLink.setAttribute('aria-label', showAll ? 'Свернуть дополнительные карточки' : 'Показать все проекты и разделы');
-    expandAllLink.title = showAll ? 'Свернуть дополнительные карточки' : 'Показать все проекты и разделы';
-    expandAllLink.href = `${location.pathname}?${locale}&${theme}${showAll ? '' : '&%2B'}${location.hash}`;
-  }
+  const expandedPath = location.pathname.split('/').includes('+');
+  const showAll = expandedPath || query.has('all') || query.has('+') || query.has(' ') || query.has('expand');
   const syncTheme = () => {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
     for (const root of roots) root.dataset.theme = theme;
@@ -66,6 +57,33 @@
     render(showAll);
     button.addEventListener('click', () => render(button.getAttribute('aria-expanded') !== 'true'));
   }
+
+  const warmCollapsedImages = () => {
+    const urls = [...new Set([...document.querySelectorAll('.portfolio-integration [data-collapse-hidden="true"] img')]
+      .filter(image => image.closest('[data-collapse-hidden="true"]')?.hidden)
+      .map(image => image.currentSrc || image.src)
+      .filter(Boolean))];
+    let nextImage = 0;
+    let activeImages = 0;
+    const loadNext = () => {
+      while (activeImages < 2 && nextImage < urls.length) {
+        const image = new Image();
+        activeImages++;
+        image.decoding = 'async';
+        image.fetchPriority = 'low';
+        image.onload = image.onerror = () => {
+          activeImages--;
+          if ('requestIdleCallback' in window) requestIdleCallback(loadNext, { timeout: 900 });
+          else setTimeout(loadNext, 150);
+        };
+        image.src = urls[nextImage++];
+      }
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(loadNext, { timeout: 1200 });
+    else setTimeout(loadNext, 500);
+  };
+  if (document.readyState === 'complete') setTimeout(warmCollapsedImages, 0);
+  else window.addEventListener('load', warmCollapsedImages, { once: true });
 
   const panel = document.querySelector('.portfolio-integration--visualizations #interactive-panel');
   if (!panel) return;

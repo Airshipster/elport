@@ -42,6 +42,10 @@ jobs:
           rsync -a --exclude='/.git/' --exclude='/.github/' --exclude='/tv/' "$GITHUB_WORKSPACE/" "$RUNNER_TEMP/portfolio-site/"
           test -f "$RUNNER_TEMP/portfolio-site/index.html"
           test ! -e "$RUNNER_TEMP/portfolio-site/tv"
+      - name: Create expanded portfolio path alias
+        shell: bash
+        run: |
+          python3 "$GITHUB_WORKSPACE/.github/scripts/prepare-plus-route.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/portfolio-site/+"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/portfolio-site
