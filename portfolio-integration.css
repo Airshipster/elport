@@ -17,17 +17,20 @@
 
 @media(min-width:1201px){
   .portfolio-integration--projects .project-grid,
+  .portfolio-integration--projects .project-grid.is-expanded,
   .portfolio-integration--projects .project-grid:not(.is-expanded),
   .portfolio-integration--initiatives .initiative-grid,
+  .portfolio-integration--initiatives .initiative-grid.is-expanded,
   .portfolio-integration--initiatives .initiative-grid:not(.is-expanded),
   .portfolio-integration--visualizations .visual-grid,
+  .portfolio-integration--visualizations .visual-grid.is-expanded,
   .portfolio-integration--visualizations .visual-grid:not(.is-expanded),
   .portfolio-integration--publications .publication-grid,
   .portfolio-integration--talks .talks-grid{
     position:relative;
     left:50%;
     transform:translateX(-50%);
-    width:min(1800px,calc(100vw - 64px));
-    max-width:1800px;
+    width:min(1920px,calc(100vw - 64px));
+    max-width:1920px;
   }
 }
