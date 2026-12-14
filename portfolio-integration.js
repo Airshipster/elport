@@ -8,7 +8,7 @@
   syncViewportWidth();
   window.addEventListener('resize', syncViewportWidth, { passive: true });
   const query = new URLSearchParams(location.search);
-  const expandedPath = location.pathname.split('/').includes('+');
+  const expandedPath = location.pathname.split('/').includes('plus');
   const showAll = expandedPath || query.has('all') || query.has('+') || query.has(' ') || query.has('expand');
   const syncTheme = () => {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';

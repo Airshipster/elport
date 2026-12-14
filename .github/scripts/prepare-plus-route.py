@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the same site pages at /+ while keeping their assets at the site root."""
+"""Build the same site pages at /plus while keeping their assets at the site root."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def root_relative(match: re.Match[str]) -> str:
 
 def main() -> None:
     if len(sys.argv) != 3:
-        raise SystemExit("usage: prepare-plus-route.py SOURCE_ROOT DESTINATION")
+        raise SystemExit("usage: prepare-plus-route.py SOURCE_ROOT PLUS_DESTINATION")
 
     source_root, destination = Path(sys.argv[1]), Path(sys.argv[2])
     destination.mkdir(parents=True, exist_ok=True)
