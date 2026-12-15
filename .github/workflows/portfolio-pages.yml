@@ -46,7 +46,7 @@ jobs:
         shell: bash
         run: |
           python3 "$GITHUB_WORKSPACE/.github/scripts/prepare-plus-route.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/portfolio-site/plus"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/portfolio-site
       - name: Deploy portfolio
