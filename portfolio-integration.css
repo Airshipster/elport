@@ -92,3 +92,40 @@
     grid-template-columns:repeat(4,minmax(0,1fr));
   }
 }
+
+/* Keep project cards on the initiatives/tools standard; visual cards use that same desktop width. */
+@media (min-width: 1793px) {
+  .portfolio-integration--projects .project-grid.is-expanded {
+    width: min(1728.67px, calc(100vw - 64px));
+    max-width: 1728.67px;
+  }
+}
+
+@media (min-width: 1201px) {
+  .portfolio-integration--visualizations .visual-grid:not(.is-expanded) {
+    width: min(1379px, calc(100vw - 64px));
+    max-width: 1379px;
+  }
+
+  .portfolio-integration--visualizations .visual-grid.is-expanded {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1280px, calc(100vw - 112px));
+    max-width: 1280px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.portfolio-integration .interactive-toolbar [data-close-interactive] {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.portfolio-integration .interactive-toolbar [data-close-interactive] svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
