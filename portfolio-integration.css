@@ -19,18 +19,53 @@
   .portfolio-integration--projects .project-grid,
   .portfolio-integration--projects .project-grid.is-expanded,
   .portfolio-integration--projects .project-grid:not(.is-expanded),
-  .portfolio-integration--initiatives .initiative-grid,
-  .portfolio-integration--initiatives .initiative-grid.is-expanded,
-  .portfolio-integration--initiatives .initiative-grid:not(.is-expanded),
   .portfolio-integration--visualizations .visual-grid,
   .portfolio-integration--visualizations .visual-grid.is-expanded,
   .portfolio-integration--visualizations .visual-grid:not(.is-expanded),
-  .portfolio-integration--publications .publication-grid,
   .portfolio-integration--talks .talks-grid{
     position:relative;
     left:50%;
     transform:translateX(-50%);
     width:min(1600px,calc(100vw - 64px));
     max-width:1600px;
+  }
+}
+
+@media(min-width:1481px){
+  .portfolio-integration--initiatives .initiative-grid:not(.is-expanded){
+    position:relative;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(1417px,calc(100vw - 64px));
+    max-width:1417px;
+  }
+}
+
+@media(min-width:901px) and (max-width:1480px){
+  .portfolio-integration--initiatives .initiative-grid:not(.is-expanded){
+    position:relative;
+    left:0;
+    transform:none;
+    width:100%;
+    max-width:100%;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .portfolio-integration--initiatives .initiative-grid:not(.is-expanded)>.project{
+    grid-column:span 1;
+  }
+
+  .portfolio-integration--initiatives .initiative-grid:not(.is-expanded)>[data-expand-group="initiatives"]{
+    grid-column:3;
+  }
+}
+
+@media(min-width:901px){
+  .portfolio-integration--initiatives .initiative-grid.is-expanded,
+  .portfolio-integration--publications .publication-grid{
+    width:100%;
+    max-width:100%;
+    gap:12px;
   }
 }
