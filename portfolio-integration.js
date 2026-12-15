@@ -31,7 +31,9 @@
       }
       const visibleCards = cards().filter(card => !card.hidden);
       const height = Math.max(0, ...visibleCards.map(card => card.getBoundingClientRect().height));
-      if (height) button.style.height = `${Math.ceil(height)}px`;
+      const zoom = Number.parseFloat(getComputedStyle(grid).zoom);
+      const scale = Number.isFinite(zoom) && zoom > 0 ? zoom : 1;
+      if (height) button.style.height = `${Math.ceil(height / scale)}px`;
     };
     const scheduleFit = () => requestAnimationFrame(fitButtonToCardRow);
     if ('ResizeObserver' in window) {
