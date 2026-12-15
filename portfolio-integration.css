@@ -117,15 +117,3 @@
     gap: 12px;
   }
 }
-
-.portfolio-integration .interactive-toolbar [data-close-interactive] {
-  display: grid;
-  place-items: center;
-  padding: 0;
-}
-
-.portfolio-integration .interactive-toolbar [data-close-interactive] svg {
-  display: block;
-  width: 16px;
-  height: 16px;
-}
