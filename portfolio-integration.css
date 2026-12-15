@@ -30,71 +30,23 @@
     position:relative;
     left:50%;
     transform:translateX(-50%);
-    width:min(1920px,calc(100vw - 64px));
-    max-width:1920px;
+    width:min(1600px,calc(100vw - 64px));
+    max-width:1600px;
   }
 }
 
-@media (min-width: 2000px) {
+@media (min-width: 1984px) {
   .portfolio-integration--projects .project-grid,
+  .portfolio-integration--projects .project-grid.is-expanded,
+  .portfolio-integration--projects .project-grid:not(.is-expanded),
   .portfolio-integration--initiatives .initiative-grid,
+  .portfolio-integration--initiatives .initiative-grid.is-expanded,
+  .portfolio-integration--initiatives .initiative-grid:not(.is-expanded),
   .portfolio-integration--visualizations .visual-grid,
+  .portfolio-integration--visualizations .visual-grid.is-expanded,
+  .portfolio-integration--visualizations .visual-grid:not(.is-expanded),
   .portfolio-integration--publications .publication-grid,
   .portfolio-integration--talks .talks-grid {
-    gap: 22px;
-  }
-
-  .portfolio-integration .project--featured,
-  .portfolio-integration .project--initiative,
-  .portfolio-integration .project--visual,
-  .portfolio-integration .project--publication,
-  .portfolio-integration .project--talk {
-    font-size: 1.2em;
-  }
-
-  .portfolio-integration .project--featured .project-image,
-  .portfolio-integration .project--initiative .project-image {
-    height: 288px;
-  }
-
-  .portfolio-integration .project--featured .project-content,
-  .portfolio-integration .project--initiative .project-content,
-  .portfolio-integration .project--visual .project-content {
-    padding: 17px;
-  }
-
-  .portfolio-integration .project--featured h3,
-  .portfolio-integration .project--initiative h3,
-  .portfolio-integration .project--visual h3,
-  .portfolio-integration .project--publication h3,
-  .portfolio-integration .project--talk h3 {
-    font-size: 21.6px;
-  }
-
-  .portfolio-integration .project--publication {
-    min-height: 264px;
-    padding: 26.4px;
-    border-radius: 22px;
-  }
-
-  .portfolio-integration .project--featured,
-  .portfolio-integration .project--initiative {
-    border-radius: 19px;
-  }
-
-  .portfolio-integration .project--visual {
-    border-radius: 22px;
-  }
-
-  .portfolio-integration .project--talk,
-  .portfolio-integration .talk-preview {
-    border-radius: 29px;
-  }
-
-  .portfolio-integration .project--featured .project-status,
-  .portfolio-integration .project--initiative .project-status,
-  .portfolio-integration .project--visual .project-status,
-  .portfolio-integration .project--publication .project-status {
-    font-size: 14.4px;
+    zoom: 1.2;
   }
 }
