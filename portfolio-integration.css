@@ -256,6 +256,15 @@
 }
 
 @media (min-width: 484px) {
+  .portfolio-integration--projects .project-grid.is-expanded,
+  .portfolio-integration--initiatives .initiative-grid.is-expanded,
+  .portfolio-integration--initiatives .tools-grid,
+  .portfolio-integration--visualizations .visual-grid.is-expanded,
+  .portfolio-integration--publications .publication-grid {
+    grid-template-columns: repeat(auto-fit, 420px);
+    justify-content: center;
+  }
+
   .portfolio-integration--initiatives .initiative-grid.is-expanded,
   .portfolio-integration--visualizations .visual-grid.is-expanded {
     column-gap: 8px;
