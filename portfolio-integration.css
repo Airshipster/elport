@@ -283,7 +283,7 @@
     width: min(210px, 100%);
     min-width: 0;
     max-width: 210px;
-    justify-self: center;
+    justify-self: start;
   }
 
   .portfolio-integration--initiatives .tools-grid:not(.is-expanded) {
