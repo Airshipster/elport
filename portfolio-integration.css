@@ -256,17 +256,71 @@
 }
 
 @media (min-width: 484px) {
+  .portfolio-integration--projects .project-grid:not(.is-expanded),
   .portfolio-integration--projects .project-grid.is-expanded,
+  .portfolio-integration--initiatives .initiative-grid:not(.is-expanded),
   .portfolio-integration--initiatives .initiative-grid.is-expanded,
   .portfolio-integration--initiatives .tools-grid,
+  .portfolio-integration--visualizations .visual-grid:not(.is-expanded),
   .portfolio-integration--visualizations .visual-grid.is-expanded,
   .portfolio-integration--publications .publication-grid {
-    grid-template-columns: repeat(auto-fit, 420px);
+    grid-template-columns: repeat(2, 420px);
     justify-content: center;
+    column-gap: 10px;
+  }
+
+  .portfolio-integration--projects .project-grid:not(.is-expanded) > .project,
+  .portfolio-integration--initiatives .initiative-grid:not(.is-expanded) > .project,
+  .portfolio-integration--visualizations .visual-grid:not(.is-expanded) > .project {
+    grid-column: auto;
+  }
+
+  .portfolio-integration--projects .project-grid:not(.is-expanded) > [data-expand-group],
+  .portfolio-integration--initiatives .initiative-grid:not(.is-expanded) > [data-expand-group],
+  .portfolio-integration--visualizations .visual-grid:not(.is-expanded) > [data-expand-group] {
+    grid-column: auto;
   }
 
   .portfolio-integration--initiatives .initiative-grid.is-expanded,
   .portfolio-integration--visualizations .visual-grid.is-expanded {
     column-gap: 8px;
+  }
+}
+
+@media (min-width: 484px) and (max-width: 913px) {
+  .portfolio-integration--projects .project-grid:not(.is-expanded),
+  .portfolio-integration--projects .project-grid.is-expanded,
+  .portfolio-integration--initiatives .initiative-grid:not(.is-expanded),
+  .portfolio-integration--initiatives .initiative-grid.is-expanded,
+  .portfolio-integration--initiatives .tools-grid,
+  .portfolio-integration--visualizations .visual-grid:not(.is-expanded),
+  .portfolio-integration--visualizations .visual-grid.is-expanded,
+  .portfolio-integration--publications .publication-grid {
+    grid-template-columns: 420px;
+  }
+}
+
+@media (min-width: 1392px) {
+  .portfolio-integration--visualizations .visual-grid.is-expanded {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1280px, calc(100vw - 64px));
+    max-width: 1280px;
+    grid-template-columns: repeat(3, 420px);
+    column-gap: 8px;
+  }
+}
+
+@media (min-width: 1793px) {
+  .portfolio-integration--projects .project-grid:not(.is-expanded),
+  .portfolio-integration--initiatives .initiative-grid:not(.is-expanded),
+  .portfolio-integration--visualizations .visual-grid:not(.is-expanded) {
+    grid-template-columns: repeat(4, 420px);
+    column-gap: 10px;
+  }
+
+  .portfolio-integration--projects .project-grid.is-expanded {
+    grid-template-columns: repeat(3, 420px);
   }
 }
