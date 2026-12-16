@@ -300,6 +300,12 @@
   }
 }
 
+@media (min-width: 484px) and (max-width: 1391px) {
+  .portfolio-integration--visualizations .visual-grid.is-expanded > .expand-control {
+    grid-column: auto;
+  }
+}
+
 @media (min-width: 1392px) {
   .portfolio-integration--visualizations .visual-grid.is-expanded {
     position: relative;
@@ -321,6 +327,6 @@
   }
 
   .portfolio-integration--projects .project-grid.is-expanded {
-    grid-template-columns: repeat(3, 420px);
+    grid-template-columns: repeat(4, 420px);
   }
 }
