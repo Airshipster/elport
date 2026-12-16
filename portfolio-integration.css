@@ -254,3 +254,10 @@
 .portfolio-integration .project-links a {
   min-height: 21px;
 }
+
+@media (min-width: 484px) {
+  .portfolio-integration--initiatives .initiative-grid.is-expanded,
+  .portfolio-integration--visualizations .visual-grid.is-expanded {
+    column-gap: 8px;
+  }
+}
