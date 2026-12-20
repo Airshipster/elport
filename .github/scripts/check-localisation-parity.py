@@ -137,17 +137,27 @@ def main():
     if (ROOT / 'index.html').read_bytes() != (ROOT / 'index-en.html').read_bytes():
         errors.append('index.html and index-en.html must remain in sync')
     current = fingerprint(pages['ru'])
+    chronicle = (ROOT / 'chronicle.html').read_bytes().replace(b'\r\n', b'\n')
+    chronicle_fingerprint = hashlib.sha256(chronicle).hexdigest()
+    for lang, name in [('ru', 'chronicle.html'), ('en', 'chronicle-en.html'), ('az', 'chronicle-az.html')]:
+        page = Page((ROOT / name).read_text(encoding='utf-8'))
+        if page.language != lang or not page.noindex:
+            errors.append(f'{name}: incorrect language or missing noindex')
     update = sys.argv[1:] == ['--update-baseline']
     if not update:
         if not BASELINE.exists():
             errors.append('Russian copy baseline is missing')
-        elif json.loads(BASELINE.read_text(encoding='utf-8')).get('sha256') != current:
-            errors.append('Russian copy changed: review EN/AZ translations before updating the baseline')
+        else:
+            saved = json.loads(BASELINE.read_text(encoding='utf-8'))
+            if saved.get('sha256') != current:
+                errors.append('Russian copy changed: review EN/AZ translations before updating the baseline')
+            if saved.get('chronicle_sha256') != chronicle_fingerprint:
+                errors.append('Russian chronicle changed: review EN/AZ versions before updating the baseline')
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1
     if update:
-        BASELINE.write_text(json.dumps({'sha256': current}, indent=2) + '\n', encoding='utf-8')
+        BASELINE.write_text(json.dumps({'sha256': current, 'chronicle_sha256': chronicle_fingerprint}, indent=2) + '\n', encoding='utf-8')
         print('Russian copy baseline updated after localisation checks')
     else:
         print('RU, EN and AZ portfolio structure and Russian copy baseline match')

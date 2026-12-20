@@ -13,8 +13,9 @@ python .github/scripts/check-localisation-parity.py --update-baseline
 python .github/scripts/check-localisation-parity.py
 ```
 
-The first command records the new Russian copy fingerprint only after the page
-structures and links match. Do not update it before reviewing the translations.
+The first command records fingerprints of the Russian homepage copy and the
+Russian chronicle file only after the page structures and links match. Do not
+update them before reviewing the translations and the corresponding chronicle.
 The publish workflow runs the second command, so Russian copy or structural drift
 stops deployment rather than silently leaving an old language version live.
 
