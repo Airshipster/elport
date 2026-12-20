@@ -1,5 +1,10 @@
 (() => {
   const roots = [...document.querySelectorAll('.portfolio-integration')];
+  const labels = {
+    ru: { show: 'Показать всё', hide: 'Свернуть', fallback: 'Если интерактив не открылся,', open: 'открыть его отдельно' },
+    en: { show: 'Show all', hide: 'Show less', fallback: 'If the interactive does not open,', open: 'open it separately' },
+    az: { show: 'Hamısını göstər', hide: 'Yığ', fallback: 'İnteraktiv açılmırsa,', open: 'ayrıca aç' },
+  }[document.documentElement.lang] || { show: 'Show all', hide: 'Show less', fallback: 'If the interactive does not open,', open: 'open it separately' };
   const syncViewportWidth = () => {
     const width = document.documentElement.clientWidth;
     document.documentElement.style.setProperty('--portfolio-viewport-width', `${width}px`);
@@ -48,8 +53,8 @@
       for (const card of cards()) card.hidden = card.dataset.collapseHidden === 'true' && !open;
       button.hidden = !collapsed;
       button.setAttribute('aria-expanded', String(open));
-      button.setAttribute('aria-label', `${open ? 'Свернуть' : 'Показать всё'}: ${button.dataset.expandTitle}`);
-      button.querySelector('.expand-label').textContent = open ? 'Свернуть' : button.dataset.expandLabel;
+      button.setAttribute('aria-label', `${open ? labels.hide : labels.show}: ${button.dataset.expandTitle}`);
+      button.querySelector('.expand-label').textContent = open ? labels.hide : button.dataset.expandLabel;
       button.querySelector('.expand-mark').textContent = open ? '−' : '+';
       grid.classList.toggle('is-expanded', open);
       if (open) grid.append(button);
@@ -111,8 +116,8 @@
       trigger.setAttribute('aria-expanded', 'true');
       title.textContent = trigger.dataset.title;
       external.href = trigger.dataset.external;
-      fallback.textContent = 'Если интерактив не открылся,';
-      external.textContent = 'открыть его отдельно';
+      fallback.textContent = labels.fallback;
+      external.textContent = labels.open;
       frame.title = trigger.dataset.title;
       frame.src = trigger.dataset.src;
       panel.dataset.kind = trigger.dataset.kind;

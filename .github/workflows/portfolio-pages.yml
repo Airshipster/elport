@@ -25,6 +25,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check portfolio language parity
+        run: python3 .github/scripts/check-localisation-parity.py
       - name: Save current text-review checkpoint
         shell: bash
         env:
