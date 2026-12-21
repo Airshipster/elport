@@ -13,7 +13,7 @@
   const nodeInfo=new WeakMap(), pending=new WeakMap(), known=new Set(), records=new Map();
   const inFrame=window!==window.top;
   let page=location.pathname.split('/').filter(Boolean).pop()||`index-${lang}.html`;
-  if(page==='index.html')page=`index-${lang}.html`;
+  if(page==='index.html'||page==='plus')page=`index-${lang}.html`;
   let itemId='';
   if(page==='talk-shortlist-card.html'){
     try {const item=JSON.parse(new URLSearchParams(location.search).get('item')||'{}');itemId=String(item.id||item.pick||'').replace(/[^a-z0-9_.-]/gi,'').slice(0,100)}catch{}
@@ -80,11 +80,12 @@
   }
   function allowed(node){
     if(!node||node.nodeType!==Node.TEXT_NODE||!node.nodeValue?.trim()||node.nodeValue.length>10000)return false;
+    if(!/[\p{L}\p{N}]/u.test(node.nodeValue))return false;
     const p=node.parentElement;if(!p||p.closest('[data-review-ui],script,style,noscript,svg,canvas,textarea,input,select,option,pre,code'))return false;
     return Boolean(p.closest('body'));
   }
   function trimParts(raw){const a=raw.match(/^\s*/)[0],b=raw.match(/\s*$/)[0];return {before:a,after:b,original:raw.slice(a.length,raw.length-b.length)};}
-  function sourceParent(){try{const p=window.top.location.pathname;return p==='/'||p==='/index.html'?`/index-${lang}.html`:p}catch{return location.pathname}}
+  function sourceParent(){try{const p=window.top.location.pathname;return p==='/'||p==='/index.html'||p==='/plus'||p==='/plus/'||p==='/plus/index.html'?`/index-${lang}.html`:p.replace(/^\/plus\/(index-(?:ru|en|az)\.html)$/,'/$1')}catch{return location.pathname}}
   function timelineContext(node){
     const owner=node.parentElement?.closest('.timeline-item');if(!owner)return null;
     const d=owner.dataset;
@@ -225,7 +226,9 @@
       return;
     }
     const observer=new MutationObserver(scheduleScan);observer.observe(document.body,{subtree:true,childList:true,characterData:true});layer.dataset.reviewReady='1';
+    document.documentElement.classList.add('cv-review-active');
     if(!inFrame){
+      for(const frame of document.querySelectorAll('.portfolio-integration .talk-preview iframe')){frame.removeAttribute('aria-hidden');frame.removeAttribute('tabindex');}
       window.CVReview={edit:(info,done)=>editModal(info,done)};
       const toolbar=element('div','cv-review-toolbar');toolbar.dataset.reviewUi='';const comments=element('button','cv-review-comments',copy.comments),logout=element('button','cv-review-logout',copy.logout);comments.type=logout.type='button';toolbar.append(comments,logout);document.body.append(toolbar);comments.addEventListener('click',commentsModal);
       logout.addEventListener('click',async()=>{try{await request('/logout',{method:'POST'})}finally{localStorage.removeItem('cv-review-active');location.reload();}});

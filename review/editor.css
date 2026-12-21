@@ -1,4 +1,7 @@
 .cv-review-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
+html.cv-review-active .portfolio-integration .talk-preview iframe{pointer-events:auto}
+html.cv-review-active .portfolio-integration .talk-preview-trigger{pointer-events:none}
+html.cv-review-active .cover .cover-copy{pointer-events:auto}
 .cv-review-pencil{position:fixed;display:grid;place-items:center;width:27px;height:27px;padding:0;border:1px solid #d3d3d8;border-radius:50%;background:#fff;color:#222;box-shadow:0 2px 9px #0002;cursor:pointer;pointer-events:auto;z-index:1}
 .cv-review-pencil svg{width:14px;height:14px;display:block;fill:none;stroke:currentColor;stroke-width:1.8}.cv-review-pencil.is-changed{background:#2f4ec9;color:#fff;border-color:#2f4ec9}.cv-review-pencil:focus-visible{outline:3px solid #7b9aff;outline-offset:2px}
 .cv-review-toolbar{position:fixed;right:18px;bottom:18px;z-index:2147483001;display:flex;gap:8px;padding:7px;border-radius:999px;background:#1d1d21;box-shadow:0 5px 25px #0004;font:600 13px/1.3 Arial,sans-serif}
